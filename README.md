@@ -100,7 +100,9 @@ The app is not code-signed yet, so the first launch shows a warning:
 - **Windows:** on the SmartScreen prompt, choose **More info → Run anyway**.
 - **macOS:** right-click the app, choose **Open**, then confirm.
 - **Linux:** you may need to make the file executable (`chmod +x ServiceBusCoordinator`). Secure storage needs
-  `libsecret`, which most desktop distributions already include.
+  `libsecret`, which most desktop distributions already include. With NVIDIA's driver the window is drawn with
+  Vulkan, which stays stable while resizing. If drawing ever misbehaves on your graphics driver, start the app with
+  `SBC_RENDERING=software` (or `vulkan`, `glx`, `egl`) to pick another renderer.
 
 ## Get started
 
