@@ -209,6 +209,14 @@ ServiceBusCoordinator.sln
   doesn't drop it) and without the dead-letter reason properties.
 * A blank message ID gets a generated GUID (the SDK rejects an empty one).
 
+### 3.12a Linux rendering
+* With NVIDIA's proprietary driver (detected by `/proc/driver/nvidia/version`), the app renders with **Vulkan**, then
+  GLX, then software. Driver 580 under XWayland aborts or crashes the process inside OpenGL after a few hundred window
+  resizes, through GLX and EGL alike; Vulkan on the same GPU survived 2,000 resizes in the same stress test. Other
+  drivers keep Avalonia's usual order (GLX, then software).
+* `SBC_RENDERING=vulkan|glx|egl|software` overrides the choice, each still falling back to software drawing.
+* Windows and macOS are unaffected.
+
 ### 3.13 Packaging & CI (phase 5)
 * `build/publish.ps1` (Windows) and `build/publish.sh` (macOS/Linux) publish a **self-contained single-file** app
   per runtime and strip the ~100 MB of native debug symbols:
